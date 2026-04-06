@@ -1,17 +1,35 @@
 /* Importação das Fontes */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
 
-/* Secção Geral */
+/* Secção Geral - AJUSTADA PARA TEXTO FICAR POR CIMA */
 .event-cards-section {
   padding: 80px 20px;
-  background-color: #f8f4f0; /* Tom de fundo creme do site original */
+  background-color: #f8f4f0; 
   display: flex;
-  justify-content: center;
+  flex-direction: column; /* Força o título para cima e os cards para baixo */
+  align-items: center;    /* Centra o título e o contentor de cards */
+  gap: 50px;              /* Espaço entre o texto de aviso e os cards */
+}
+
+/* Bloco do Texto de Aviso */
+.section-header {
+  max-width: 700px;       
+  text-align: center;     
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #3e463a;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 500;
 }
 
 /* Contentor dos Cards */
 .cards-container {
   display: flex;
+  flex-direction: row;    /* Lado a lado em desktop */
   gap: 30px;
   max-width: 1200px;
   width: 100%;
@@ -35,16 +53,22 @@
   transform: translateY(-5px);
 }
 
-/* Imagens Específicas (Verifica se os nomes dos ficheiros na pasta assets coincidem) */
+/* Imagens de Fundo (Caminhos atualizados conforme o teu ficheiro) */
 .card-ceremony {
-  background-image: url('/assets/img/igreja.png');
+  background-image: url('/assets/santaclara.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 
 .card-celebration {
-  background-image: url('/assets/img/quinta.png');
+  background-image: url('/assets/quintadastulipas.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 
-/* Overlay de Gradiente (Garante que o texto branco seja legível) */
+/* Overlay e Conteúdo (Mantém o design original) */
 .card-overlay {
   width: 100%;
   height: 100%;
@@ -52,7 +76,7 @@
   display: flex;
   align-items: flex-end;
   padding: 40px;
-  box-sizing: border-box; /* Garante que o padding não aumente o card */
+  box-sizing: border-box;
 }
 
 .card-content {
@@ -62,7 +86,7 @@
   text-align: left;
 }
 
-/* Linhas e Categoria (Cerimónia/Celebração) */
+/* Elementos Internos do Card */
 .card-category {
   display: flex;
   align-items: center;
@@ -85,7 +109,6 @@
   font-weight: 300;
 }
 
-/* Tipografia */
 .card-time {
   font-family: 'Playfair Display', serif;
   font-size: 4.5rem;
@@ -121,7 +144,7 @@
   font-style: italic;
 }
 
-/* Botão Obter Direções */
+/* Botão */
 .map-button {
   display: inline-flex;
   align-items: center;
@@ -135,15 +158,11 @@
   font-weight: 400;
   border-radius: 30px;
   transition: background-color 0.3s ease;
-  backdrop-filter: blur(5px); /* Efeito de vidro */
+  backdrop-filter: blur(5px);
   border: 1px solid rgba(255,255,255,0.3);
 }
 
-.map-button:hover {
-  background-color: rgba(255,255,255,0.4);
-}
-
-/* Responsividade para Telemóvel */
+/* Responsividade Mobile */
 @media (max-width: 768px) {
   .cards-container {
     flex-direction: column;
@@ -155,20 +174,8 @@
     max-width: 400px;
     height: 550px;
   }
-}
 
-/* Card da Cerimónia */
-.card-ceremony {
-  background-image: url('/assets/santaclara.jpg');
-  background-size: cover;      /* Faz a imagem ocupar o card todo sem distorcer */
-  background-position: center; /* Centra a imagem */
-  background-repeat: no-repeat;
-}
-
-/* Card da Celebração */
-.card-celebration {
-  background-image: url('/assets/quintadastulipas.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
 }

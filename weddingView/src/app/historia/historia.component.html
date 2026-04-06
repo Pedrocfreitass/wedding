@@ -1,1 +1,36 @@
-<p>historia works!</p>
+<section class="historia-section">
+    <div class="container">
+
+        <div class="historia-header">
+            <h1>O nosso dia está a chegar</h1>
+            <p class="intro">
+                Prestes a receber os nossos familiares e amigos...
+            </p>
+        </div>
+
+        <div class="historia-grid">
+
+            <div class="imagem-col">
+                <div class="carrossel-wrapper">
+                    <div *ngFor="let img of imagens; let i = index" class="slide" [class.active]="i === indiceAtivo">
+                        <img [src]="img" alt="Foto do Casal">
+                    </div>
+
+                    <div class="dots">
+                        <span *ngFor="let img of imagens; let i = index" [class.dot-active]="i === indiceAtivo"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="texto-col">
+                <h3>Aconteceu assim...</h3>
+                <p>Conhecemo-nos sem planos...</p>
+                <p>O que nos une está nos pequenos momentos...</p>
+                <p>Começamos a namorar em 2016...</p>
+            </div>
+
+
+
+        </div>
+    </div>
+</section>
