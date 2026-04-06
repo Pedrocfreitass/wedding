@@ -1,1 +1,30 @@
-<p>perguntas works!</p>
+<section class="perguntas-section">
+  <div class="perguntas-header">
+    <p class="subtitle">Perguntas Frequentes</p>
+    <h1>Tudo o que precisam saber</h1>
+    <p class="intro-text">
+      Aqui encontram respostas às dúvidas mais comuns sobre o vosso dia e não sobre o nosso.<br>
+      Se tiverem outras questões, não hesitem em contactar-nos que reencaminhados as chamadas!
+    </p>
+  </div>
+
+  <div class="acordeao-container">
+    <div *ngFor="let item of listaPerguntas; let i = index" 
+         class="pergunta-item" 
+         [class.active]="openIndex === i">
+      
+      <div class="pergunta-header-click" (click)="togglePergunta(i)">
+        <h3>{{ item.pergunta }}</h3>
+        <span class="seta-icon">
+          <svg [class.rodar]="openIndex === i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </div>
+      
+      <div class="pergunta-resposta" 
+           [style.maxHeight]="openIndex === i ? '300px' : '0'"
+           [style.opacity]="openIndex === i ? '1' : '0'">
+        <p [innerHTML]="item.resposta"></p>
+      </div>
+    </div>
+  </div>
+</section>

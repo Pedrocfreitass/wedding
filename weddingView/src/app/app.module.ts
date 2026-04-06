@@ -10,6 +10,8 @@ import { HistoriaComponent } from './historia/historia.component';
 import { BemVindosComponent } from './bem-vindos/bem-vindos.component';
 import { MomentosEspeciaisComponent } from './momentos-especiais/momentos-especiais.component';
 import { PerguntasComponent } from './perguntas/perguntas.component';
+import { CommonModule } from '@angular/common';
+import { FooterComponent } from './footer/footer.component';
 
 const firebaseConfig = {
   apiKey: "AIzaSyAUsHQfHdTLu4nAMKDu64xOuw2TqoFP_4o",
@@ -30,11 +32,13 @@ const app = initializeApp(firebaseConfig);
     HistoriaComponent,
     BemVindosComponent,
     MomentosEspeciaisComponent,
-    PerguntasComponent
+    PerguntasComponent,
+    FooterComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    CommonModule
   ],
   providers: [],
   bootstrap: [AppComponent]

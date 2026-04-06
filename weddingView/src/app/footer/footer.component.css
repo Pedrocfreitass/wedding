@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lato:wght@300;400&display=swap');
+
+.footer-section {
+  padding: 80px 20px;
+  background-color: #f9f7f4; /* Cor de fundo off-white/creme */
+  text-align: center;
+  color: #4a5444; /* Cor verde-escura acinzentada */
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Monograma e Linhas */
+.monogram-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.monogram-wrapper .line {
+  height: 1px;
+  background-color: #d1cdc7; /* Cor da linha suave */
+  width: 80px;
+}
+
+.monogram {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #c5a98d; /* Tom dourado suave do logótipo */
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+/* Tipografia Principal */
+.noivos-nomes {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+}
+
+.data-casamento {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+/* Info de Localização */
+.locais-info {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #888;
+  letter-spacing: 0.5px;
+}
+
+.locais-info .cidade {
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .noivos-nomes { font-size: 1.8rem; }
+  .monogram-wrapper .line { width: 40px; }
+  .locais-info { font-size: 0.85rem; }
+}
+
+.locais-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px; /* Espaço entre os blocos e a linha */
+}
+
+.bloco-local p {
+  margin: 2px 0;
+  font-family: 'Lato', sans-serif;
+}
+
+/* Estilo da Linha Separadora */
+.spacer-line {
+  width: 40px;           /* Largura da linha (curta como no monograma) */
+  height: 1px;           /* Espessura da linha */
+  background-color: #d1cdc7; /* Cor cinza suave/bege */
+  margin: 10px 0;        /* Espaço vertical extra */
+  opacity: 0.6;          /* Deixa a linha mais discreta */
+}
+
+.cidade {
+  color: #888;
+  font-size: 0.9rem;
+}
