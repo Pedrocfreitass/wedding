@@ -1,1 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+html, body {
+  overflow-x: hidden; /* Impede que o conteúdo "fuja" para os lados */
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box; /* Garante que o padding não aumente a largura dos elementos */
+}

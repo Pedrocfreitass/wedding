@@ -1,69 +1,123 @@
+/* Importação das fontes para garantir a elegância do design */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lato:wght@300;400&display=swap');
+
 .hero-section {
   position: relative;
-  height: 100vh; /* Ocupa a altura toda do ecrã */
+  /* min-height garante que o fundo cubra todo o conteúdo, mesmo em ecrãs pequenos */
+  min-height: 100vh; 
   width: 100%;
-  /* CAMINHO DA TUA FOTO */
+  /* Caminho da tua imagem de fundo */
   background-image: url('/assets/moto.JPG'); 
-  background-size: cover;      /* Ajusta a foto sem distorcer */
-  background-position: center; /* Centra a foto */
-  background-attachment: fixed; /* Efeito Parallax opcional (a foto fica parada ao fazer scroll) */
+  background-size: cover;      
+  background-position: center; 
+  /* Fixed cria o efeito parallax em desktop */
+  background-attachment: fixed; 
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   color: white;
+  /* Padding de segurança para a Navbar e margens laterais */
+  padding: 120px 20px 60px 20px; 
+  box-sizing: border-box;
 }
 
-/* Camada escura por cima da foto para dar contraste ao contador */
+/* Camada escura por cima da foto para destacar o texto branco e o contador */
 .hero-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.3); /* Ajusta o 0.3 para mais ou menos escuro */
+  background: rgba(0, 0, 0, 0.35); 
   z-index: 1;
 }
 
+/* Contentor do texto e contador */
 .hero-content {
   position: relative;
-  z-index: 2; /* Garante que o texto e contador ficam à frente do overlay */
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
 }
 
 .nomes {
   font-family: 'Playfair Display', serif;
   font-size: 5rem;
-  margin-bottom: 10px;
-  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  margin: 0 0 10px 0;
+  text-shadow: 2px 2px 15px rgba(0,0,0,0.6);
+  line-height: 1.1;
+  font-weight: 400;
 }
 
 .data {
+  font-family: 'Lato', sans-serif;
   font-size: 1.5rem;
-  letter-spacing: 2px;
+  letter-spacing: 4px;
   margin-bottom: 40px;
+  text-transform: uppercase;
+  font-weight: 300;
 }
 
-/* Botão Confirmar Presença */
+/* Botão de Chamada para Ação (RSVP) */
 .btn-rsvp {
   display: inline-block;
   margin-top: 40px;
-  padding: 15px 40px;
-  border: 1px solid white;
+  padding: 16px 45px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   color: white;
   text-decoration: none;
   border-radius: 50px;
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(5px);
-  transition: all 0.3s;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .btn-rsvp:hover {
   background: white;
   color: #3e463a;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
 
-/* Responsividade para Telemóvel */
+/* ============================================================
+   REGRAS DE RESPONSIVIDADE (MOBILE)
+   ============================================================ */
+
 @media (max-width: 768px) {
-  .nomes { font-size: 3rem; }
-  .hero-section { background-attachment: scroll; } /* Melhor performance em mobile */
+  .hero-section { 
+    /* background-attachment: scroll resolve problemas de zoom e lentidão em mobile */
+    background-attachment: scroll; 
+    padding: 100px 15px 50px 15px;
+  }
+
+  .nomes { 
+    /* Redução do tamanho da fonte para não quebrar de forma estranha */
+    font-size: 2.8rem; 
+    margin-bottom: 15px;
+  }
+
+  .data { 
+    font-size: 1.1rem; 
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+  }
+
+  .btn-rsvp {
+    padding: 14px 30px;
+    font-size: 0.85rem;
+    margin-top: 30px;
+  }
+}
+
+/* Ajuste extra para telemóveis muito pequenos */
+@media (max-width: 380px) {
+  .nomes {
+    font-size: 2.4rem;
+  }
 }

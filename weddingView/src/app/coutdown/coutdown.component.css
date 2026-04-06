@@ -1,28 +1,35 @@
 .countdown-grid {
   display: flex;
-  gap: 15px;
   justify-content: center;
-  margin-top: 30px;
+  gap: 10px;
+  flex-wrap: wrap; /* Se não couber, ele passa para a linha de baixo automaticamente */
+  padding: 0 10px;
 }
 
 .time-box {
-  background: rgba(255, 255, 255, 0.15); /* Efeito translúcido da imagem */
+  background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(5px);
-  border-radius: 12px;
-  padding: 15px;
-  min-width: 80px;
-  text-align: center;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 10px;
+  min-width: 70px; /* Reduzido para caber em ecrãs pequenos */
+  flex: 1; /* Faz as caixas crescerem igualmente */
+  max-width: 90px;
 }
 
 .number {
-  display: block;
-  font-size: 1.8rem;
+  font-size: 1.5rem; /* Menor em mobile */
   font-weight: bold;
+  display: block;
 }
 
 .label {
-  font-size: 0.7rem;
+  font-size: 0.6rem;
   letter-spacing: 1px;
+}
+
+@media (max-width: 400px) {
+  .time-box {
+    min-width: 60px;
+    padding: 8px;
+  }
 }
