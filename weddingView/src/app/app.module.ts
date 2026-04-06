@@ -12,6 +12,7 @@ import { MomentosEspeciaisComponent } from './momentos-especiais/momentos-especi
 import { PerguntasComponent } from './perguntas/perguntas.component';
 import { CommonModule } from '@angular/common';
 import { FooterComponent } from './footer/footer.component';
+import { CoutdownComponent } from './coutdown/coutdown.component';
 
 const firebaseConfig = {
   apiKey: "AIzaSyAUsHQfHdTLu4nAMKDu64xOuw2TqoFP_4o",
@@ -33,7 +34,8 @@ const app = initializeApp(firebaseConfig);
     BemVindosComponent,
     MomentosEspeciaisComponent,
     PerguntasComponent,
-    FooterComponent
+    FooterComponent,
+    CoutdownComponent
   ],
   imports: [
     BrowserModule,
